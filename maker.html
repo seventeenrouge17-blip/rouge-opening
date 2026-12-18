@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROUGE BY MR.RED｜客户专属邀请函自助生成器</title>
+<style>
+  :root {
+    --bg: #18110c;
+    --card: #f5ebd4;
+    --card-border: rgba(126, 92, 43, 0.42);
+    --ink: #2c1e12;
+    --ink-soft: #634d3a;
+    --gold: #8e6c36;
+    --rouge: #82131e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 14px 48px;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(184, 146, 84, 0.14), transparent 50%),
+      linear-gradient(170deg, #211710 0%, #130d09 100%);
+    color: var(--ink);
+    font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel {
+    background: linear-gradient(170deg, #f8f0de 0%, #ebd8b6 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(58, 38, 18, 0.12);
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1px solid rgba(126, 92, 43, 0.45);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    background: rgba(255, 252, 244, 0.88);
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--rouge);
+    box-shadow: 0 0 0 2px rgba(130, 19, 30, 0.15);
+  }
+
+  textarea {
+    min-height: 136px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--rouge);
+    color: #fff7ee;
+  }
+
+  .btn-secondary {
+    background: #8e6c36;
+    color: #fffaf0;
+  }
+
+  .btn-ghost {
+    background: rgba(142, 108, 54, 0.14);
+    color: var(--ink);
+    border: 1px solid rgba(126, 92, 43, 0.35);
+  }
+
+  .preview-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(255, 252, 244, 0.68);
+    border: 1px dashed rgba(126, 92, 43, 0.45);
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    word-break: break-all;
+  }
+
+  .guest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .guest-item {
+    background: rgba(255, 252, 244, 0.78);
+    border: 1px solid rgba(126, 92, 43, 0.32);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .guest-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .guest-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .guest-url {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: break-all;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: rgba(24, 16, 10, 0.92);
+    color: #f7ebd2;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    border: 1px solid rgba(198, 164, 104, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 99;
+  }
+
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel">
+      <h1>ROUGE BY MR.RED｜客户专属邀请函自助生成器</h1>
+      <p class="sub">自己手写客户名字即可立即生成专属链接与微信发送语，内容自动保存在当前浏览器，随时修改随时发。</p>
+    </section>
+
+    <section class="panel">
+      <label for="baseUrl">1. 邀请函网址基底（部署到公网后会自动识别，也可手动粘贴修改）</label>
+      <input type="text" id="baseUrl" placeholder="https://你的域名/index.html" />
+    </section>
+
+    <section class="panel">
+      <label for="singleName">2. 快速单人发卡（输入一位客户称呼）</label>
+      <input type="text" id="singleName" value="嘉琪" placeholder="例如：嘉琪、林小姐、陈姐" oninput="renderSingle()" />
+      <div class="preview-box" id="singlePreview"></div>
+      <div class="row">
+        <button class="btn btn-primary" type="button" onclick="copySingleMsg()">一键复制微信发送语</button>
+        <button class="btn btn-secondary" type="button" onclick="copySingleUrl()">仅复制专属链接</button>
+        <button class="btn btn-ghost" type="button" onclick="openSinglePreview()">打开预览效果</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="bulkNames">3. 自由编辑批量客户名单（每行一位，随便增删改）</label>
+      <textarea id="bulkNames" placeholder="每行输入一个名字，例如：&#10;嘉琪&#10;陈姐&#10;林小姐"></textarea>
+      <div class="row">
+        <button class="btn btn-primary" type="button" onclick="generateBulk()">生成全部专属卡片</button>
+        <button class="btn btn-ghost" type="button" onclick="copyAllMsgs()">复制全部发送清单</button>
+      </div>
+      <div class="guest-list" id="guestList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已复制</div>
+
+<script>
+  const LS_BASE = "rouge_inv_base_url";
+  const LS_NAMES = "rouge_inv_guest_names";
+
+  const baseInput = document.getElementById("baseUrl");
+  const singleInput = document.getElementById("singleName");
+  const bulkInput = document.getElementById("bulkNames");
+
+  function defaultBaseUrl() {
+    const loc = window.location.href.split("?")[0].split("#")[0];
+    if (loc.endsWith("/maker.html")) {
+      return loc.slice(0, -"/maker.html".length) + "/index.html";
+    }
+    return loc.replace(/[^/]*$/, "index.html");
+  }
+
+  const savedBase = localStorage.getItem(LS_BASE) || "";
+  const isHttpOrigin = window.location.protocol === "http:" || window.location.protocol === "https:";
+  baseInput.value = (isHttpOrigin && savedBase.startsWith("file://")) ? defaultBaseUrl() : (savedBase || defaultBaseUrl());
+  bulkInput.value = localStorage.getItem(LS_NAMES) || "嘉琪\n陈姐\n林小姐";
+
+  baseInput.addEventListener("input", () => {
+    localStorage.setItem(LS_BASE, baseInput.value.trim());
+    renderSingle();
+    generateBulk();
+  });
+
+  bulkInput.addEventListener("input", () => {
+    localStorage.setItem(LS_NAMES, bulkInput.value);
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function buildGuestUrl(name) {
+    const base = (baseInput.value || defaultBaseUrl()).trim();
+    const sep = base.includes("?") ? "&" : "?";
+    return `${base}${sep}name=${encodeURIComponent(name)}`;
+  }
+
+  function buildWechatMsg(name) {
+    const url = buildGuestUrl(name);
+    return `亲爱的${name}，新店要开张啦，想请你来喝杯咖啡聊聊天，点开火漆印章听听我给你留的话：${url}`;
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label || "已复制到剪贴板");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(label || "已复制到剪贴板");
+    }
+  }
+
+  function renderSingle() {
+    const name = singleInput.value.trim() || "嘉琪";
+    document.getElementById("singlePreview").textContent = buildWechatMsg(name);
+  }
+
+  function copySingleMsg() {
+    const name = singleInput.value.trim() || "嘉琪";
+    copyText(buildWechatMsg(name), `已复制给「${name}」的微信发送语`);
+  }
+
+  function copySingleUrl() {
+    const name = singleInput.value.trim() || "嘉琪";
+    copyText(buildGuestUrl(name), `已复制「${name}」专属链接`);
+  }
+
+  function openSinglePreview() {
+    const name = singleInput.value.trim() || "嘉琪";
+    window.open(buildGuestUrl(name), "_blank");
+  }
+
+  function getNames() {
+    return bulkInput.value
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+
+  function generateBulk() {
+    localStorage.setItem(LS_NAMES, bulkInput.value);
+    const listEl = document.getElementById("guestList");
+    listEl.innerHTML = "";
+    const names = getNames();
+    names.forEach(name => {
+      const url = buildGuestUrl(name);
+      const msg = buildWechatMsg(name);
+      const card = document.createElement("div");
+      card.className = "guest-item";
+
+      const top = document.createElement("div");
+      top.className = "guest-top";
+
+      const title = document.createElement("div");
+      title.className = "guest-title";
+      title.textContent = `亲爱的 ${name}`;
+
+      const btns = document.createElement("div");
+      btns.style.display = "flex";
+      btns.style.gap = "8px";
+      btns.style.flexWrap = "wrap";
+
+      const bMsg = document.createElement("button");
+      bMsg.className = "btn btn-primary";
+      bMsg.style.padding = "6px 12px";
+      bMsg.style.fontSize = "12.5px";
+      bMsg.textContent = "复制微信语";
+      bMsg.onclick = () => copyText(msg, `已复制「${name}」微信语`);
+
+      const bUrl = document.createElement("button");
+      bUrl.className = "btn btn-ghost";
+      bUrl.style.padding = "6px 12px";
+      bUrl.style.fontSize = "12.5px";
+      bUrl.textContent = "复制链接";
+      bUrl.onclick = () => copyText(url, `已复制「${name}」链接`);
+
+      const bOpen = document.createElement("button");
+      bOpen.className = "btn btn-ghost";
+      bOpen.style.padding = "6px 12px";
+      bOpen.style.fontSize = "12.5px";
+      bOpen.textContent = "预览";
+      bOpen.onclick = () => window.open(url, "_blank");
+
+      btns.append(bMsg, bUrl, bOpen);
+      top.append(title, btns);
+
+      const urlDiv = document.createElement("div");
+      urlDiv.className = "guest-url";
+      urlDiv.textContent = url;
+
+      card.append(top, urlDiv);
+      listEl.appendChild(card);
+    });
+  }
+
+  function copyAllMsgs() {
+    const names = getNames();
+    if (!names.length) return showToast("请先输入至少一个名字");
+    const all = names.map(n => `【${n}】\n${buildWechatMsg(n)}`).join("\n\n");
+    copyText(all, `已复制全部 ${names.length} 位客户发送清单`);
+  }
+
+  renderSingle();
+  generateBulk();
+</script>
+</body>
+</html>
