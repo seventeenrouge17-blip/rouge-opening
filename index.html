@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ROUGE BY MR.RED｜一封来自老朋友的有声邀请</title>
-<meta property="og:title" content="ROUGE BY MR.RED｜一封来自老朋友的有声邀请" />
-<meta property="og:description" content="二十余年老友相聚，12月26日宝安新店启幕，邀你喝杯咖啡聊聊天。" />
+<title>ROUGE BY MR.RED｜新店启幕私人邀请函</title>
+<meta property="og:title" content="ROUGE BY MR.RED｜新店启幕私人邀请函" />
+<meta property="og:description" content="一路步履不停，感恩多年相伴。12月26日宝安新店启幕，诚盼您拨冗出席。" />
 <meta property="og:type" content="website" />
 <style>
   :root {
@@ -639,10 +639,10 @@
   }
 
   .salutation {
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--ink-story);
-    margin: 0 0 10px;
+    margin: 0 0 6px;
     letter-spacing: 1px;
     display: flex;
     align-items: baseline;
@@ -654,22 +654,31 @@
     min-width: 68px;
     padding: 0 10px 2px;
     text-align: center;
-    font-size: 17.5px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--ink-story);
     letter-spacing: 2px;
     border-bottom: 1.5px solid rgba(126, 92, 43, 0.72);
   }
 
-  .letter-body {
-    font-size: 14.6px;
-    line-height: 1.76;
+  .hello-line {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 14.5px;
+    letter-spacing: 1.2px;
     color: var(--ink-story);
-    letter-spacing: 0.4px;
+  }
+
+  .letter-body {
+    font-size: 14.2px;
+    line-height: 1.68;
+    color: var(--ink-story);
+    letter-spacing: 0.35px;
   }
 
   .letter-body p {
-    margin: 0 0 8px;
+    margin: 0 0 7px;
   }
 
   .letter-body p:last-child {
@@ -707,9 +716,7 @@
 
   .photo-frame img {
     width: 100%;
-    height: clamp(132px, 18vh, 164px);
-    object-fit: cover;
-    object-position: center 20%;
+    height: auto;
     display: block;
     border-radius: 2px;
   }
@@ -803,16 +810,16 @@
   }
 
   @media (max-height: 760px) {
-    .letter-card { padding: 15px 18px 12px; }
-    .top-ornament { margin-bottom: 7px; }
-    .salutation { font-size: 15.5px; margin-bottom: 7px; }
-    .guest-name-line { font-size: 16.5px; }
-    .letter-body { font-size: 13.8px; line-height: 1.66; }
+    .letter-card { padding: 14px 18px 11px; }
+    .top-ornament { margin-bottom: 6px; }
+    .salutation { font-size: 15px; margin-bottom: 5px; }
+    .guest-name-line { font-size: 16px; }
+    .hello-line { font-size: 13.5px; margin-bottom: 6px; }
+    .letter-body { font-size: 13.5px; line-height: 1.58; }
     .photo-frame { margin: 8px 0; }
-    .photo-frame img { height: 120px; }
-    .details { padding-top: 8px; font-size: 12.6px; line-height: 1.5; }
-    .brand-footer { margin-top: 7px; padding-top: 6px; }
-    .brand-footer img { width: 112px; }
+    .details { padding-top: 7px; font-size: 12.4px; line-height: 1.48; }
+    .brand-footer { margin-top: 6px; padding-top: 6px; }
+    .brand-footer img { width: 110px; }
   }
 </style>
 </head>
@@ -844,7 +851,7 @@
           <div class="env-guest" id="envGuest">致 亲爱的 <span class="guest-name"></span></div>
         </div>
       </div>
-      <div class="env-hint" id="envHint">轻触火漆印章，开启有声邀请</div>
+      <div class="env-hint" id="envHint">轻触火漆印章，缓缓启封</div>
     </section>
 
     <!-- 阶段 2：复古旧纸双页对开 + 墨水笔逐字同步 -->
@@ -862,6 +869,8 @@
               <span id="salPrefix"></span>
               <span class="guest-name-line" id="innerGuestName"></span>
             </div>
+
+            <p class="hello-line" id="helloLine"></p>
 
             <div class="letter-body" id="letterBody">
               <p id="para1"></p>
@@ -883,7 +892,7 @@
               </div>
               <div class="details-row">
                 <span class="details-label">新店地址：</span>
-                <span class="details-value">宝安区新安二路38号 中粮03壹号创艺园 1栋 D103A-2</span>
+                <span class="details-value">宝安区新安二路38号 中粮03壹号创意园 1栋 D103A-2</span>
               </div>
             </div>
 
@@ -918,7 +927,7 @@
       </div>
 
       <div class="controls-bar">
-        <button class="ctrl-btn" id="muteBtn" type="button" onclick="toggleMute()">🔊 聆听中</button>
+        <button class="ctrl-btn" id="muteBtn" type="button" onclick="toggleMute()">🔊 音乐已开</button>
         <button class="ctrl-btn" type="button" onclick="replayAnimation()">↻ 重温启封</button>
       </div>
     </section>
@@ -937,22 +946,19 @@
     document.getElementById("envGuest").classList.add("has-name");
   }
 
-  // 逐句精准对齐丹丹原声时间轴（5.40s 前奏后人声进场）
+  // 同步纯配乐 + 打字机节奏的逐字时间轴（取消语音讲话，优雅流淌）
   const PHRASES_P1 = [
-    ["一转眼，已经都二十多年了。", 7.85, 10.18],
-    ["最难得的是，我们从最初只是聊衣服，", 11.72, 16.20],
-    ["到后来什么都聊，", 16.60, 18.35],
-    ["慢慢就成了好朋友。", 18.85, 20.55],
+    ["一路步履不停，感恩多年不离不弃的相伴。", 7.35, 10.20],
+    ["用心把控面料与版型，希望每一件衣服，都能穿出属于你的从容与温柔。", 10.65, 14.90],
   ];
 
-  const PHRASES_P2 = [
-    ["宝安新店开张那天，想请你来喝杯咖啡，", 21.80, 27.20],
-    ["聊聊天，", 27.58, 28.28],
-    ["和我们一起热闹热闹。", 28.75, 30.52],
-    ["一想到那天你笑着走进来，跟我说一声", 31.65, 35.32],
-    ["“我来了”，", 35.72, 36.40],
-    ["想到那一刻，", 37.30, 39.25],
-    ["我都觉得特别的开心。", 40.28, 41.85],
+  const PHRASES_P2_A = [
+    ["我们正式向您发出邀请，", 15.45, 16.95],
+  ];
+
+  const PHRASES_P2_B = [
+    ["我们相信，有了您的参与，这场相聚将变得更加圆满。", 17.35, 20.15],
+    ["诚盼您拨冗出席，一同见证这个值得铭记的时刻！", 20.45, 22.90],
   ];
 
   const allCharSpans = [];
@@ -960,10 +966,9 @@
   function appendInkPhrase(container, text, startSec, endSec) {
     const chars = Array.from(text);
     const n = chars.length;
-    const spanDur = Math.max(0.45, endSec - startSec);
-    // 每个字持续约 0.65s 渐进写出，相邻字平滑交错
-    const charWriteDur = Math.min(0.68, Math.max(0.32, spanDur / Math.max(1, n * 0.45)));
-    const step = n > 1 ? Math.max(0.05, (spanDur - charWriteDur * 0.45) / (n - 1)) : 0;
+    const spanDur = Math.max(0.40, endSec - startSec);
+    const charWriteDur = Math.min(0.55, Math.max(0.28, spanDur / Math.max(1, n * 0.45)));
+    const step = n > 1 ? Math.max(0.045, (spanDur - charWriteDur * 0.45) / (n - 1)) : 0;
 
     chars.forEach((ch, idx) => {
       const s = startSec + idx * step;
@@ -978,11 +983,14 @@
     });
   }
 
-  // 构建称呼与两段正文逐字节点
-  appendInkPhrase(document.getElementById("salPrefix"), "亲爱的", 5.48, 6.15);
-  appendInkPhrase(document.getElementById("innerGuestName"), guestName, 6.10, 6.95);
+  // 构建称呼、hello 与两段正文逐字节点
+  appendInkPhrase(document.getElementById("salPrefix"), "亲爱的", 4.80, 5.35);
+  appendInkPhrase(document.getElementById("innerGuestName"), guestName, 5.35, 5.95);
+  appendInkPhrase(document.getElementById("helloLine"), "hello", 6.20, 6.80);
   PHRASES_P1.forEach(([txt, s, e]) => appendInkPhrase(document.getElementById("para1"), txt, s, e));
-  PHRASES_P2.forEach(([txt, s, e]) => appendInkPhrase(document.getElementById("para2"), txt, s, e));
+  PHRASES_P2_A.forEach(([txt, s, e]) => appendInkPhrase(document.getElementById("para2"), txt, s, e));
+  document.getElementById("para2").appendChild(document.createElement("br"));
+  PHRASES_P2_B.forEach(([txt, s, e]) => appendInkPhrase(document.getElementById("para2"), txt, s, e));
 
   const storyAudio = document.getElementById("storyAudio");
   const envelopeScene = document.getElementById("envelopeScene");
@@ -1072,7 +1080,7 @@
         t = (performance.now() - staticClockStart) / 1000.0;
       }
       const done = renderInkAtTime(t);
-      if (!done && t < 48.8) {
+      if (!done && t < 27.8) {
         rafId = requestAnimationFrame(tick);
       } else {
         setAllCharsDone();
@@ -1102,14 +1110,14 @@
   function toggleMute() {
     if (!storyAudio) return;
     if (storyAudio.paused) {
-      const targetT = staticClockStart ? Math.min(43, (performance.now() - staticClockStart) / 1000.0) : 0;
+      const targetT = staticClockStart ? Math.min(26, (performance.now() - staticClockStart) / 1000.0) : 0;
       storyAudio.currentTime = targetT;
       storyAudio.muted = false;
       storyAudio.play().catch(() => {});
-      muteBtn.textContent = "🔊 聆听中";
+      muteBtn.textContent = "🔊 音乐已开";
     } else {
       storyAudio.muted = !storyAudio.muted;
-      muteBtn.textContent = storyAudio.muted ? "🔇 已静音" : "🔊 聆听中";
+      muteBtn.textContent = storyAudio.muted ? "🔇 已静音" : "🔊 音乐已开";
     }
   }
 
